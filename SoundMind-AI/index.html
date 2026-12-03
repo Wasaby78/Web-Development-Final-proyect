@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="SoundMind AI - intelligent music recommendations, playback, voice control and personalized sound."
+  >
+
+  <meta name="theme-color" content="#11101c">
+
+  <!-- CONTENT SECURITY POLICY -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      script-src 'self';
+      style-src 'self';
+      img-src 'self' data:;
+      media-src 'self' blob:;
+      connect-src 'self';
+      font-src 'self';
+      object-src 'none';
+      base-uri 'self';
+      form-action 'self';
+    "
+  >
+
+  <title>SoundMind AI | Music & Sound Control</title>
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/app.js" type="module"></script>
+</head>
+
+<body>
+
+  <!-- ACCESSIBILITY: SKIP NAVIGATION -->
+  <a class="skip-link" href="#main-content">
+    Skip to main content
+  </a>
+
+  <!-- HEADER -->
+  <header class="site-header">
+
+    <a
+      class="brand"
+      href="#main-content"
+      aria-label="SoundMind AI home"
+    >
+      <span class="brand-mark" aria-hidden="true">♫</span>
+      <span>SoundMind <strong>AI</strong></span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#player">Player</a>
+      <a href="#recommendations">Mood recommendations</a>
+      <a href="#sound-control">Sound control</a>
+    </nav>
+
+    <span class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      Your sound space
+    </span>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="main-content" class="page-shell">
+
+    <!-- HERO SECTION -->
+    <section
+      class="hero"
+      aria-labelledby="hero-title"
+    >
+
+      <div class="hero-copy">
+
+        <p class="eyebrow">
+          LISTEN · CONTROL · DISCOVER
+        </p>
+
+        <h1 id="hero-title">
+          Your music.<br>
+          <span>Your mood.</span>
+        </h1>
+
+        <p class="hero-description">
+          An accessible listening space for students and everyday listeners.
+          Choose music for studying, relaxation or creative work.
+        </p>
+
+        <a class="primary-link" href="#player">
+          Start listening
+          <span aria-hidden="true">→</span>
+        </a>
+
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+
+        <div class="wave-bars">
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+          <span></span><span></span><span></span>
+        </div>
+
+        <p>MAKE EVERY MOMENT SOUND BETTER</p>
+
+      </div>
+
+    </section>
+
+    <!-- MUSIC PLAYER -->
+    <section
+      id="player"
+      class="content-section"
+      aria-labelledby="player-title"
+    >
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">YOUR MUSIC SPACE</p>
+          <h2 id="player-title">Music player</h2>
+        </div>
+
+        <span class="section-tag">01 / PLAYER</span>
+
+      </div>
+
+      <div class="player-layout">
+
+        <!-- PLAYER PANEL -->
+        <article class="panel track-panel">
+
+          <div
+            class="album-art"
+            role="img"
+            aria-label="Abstract purple album artwork"
+          >
+            <span class="album-note" aria-hidden="true">♫</span>
+            <span class="album-caption">
+              SOUNDMIND<br>SESSIONS
+            </span>
+          </div>
+
+          <div class="track-info">
+
+            <p class="eyebrow">NOW PLAYING</p>
+
+            <h3 id="track-title">
+              Add your first song
+            </h3>
+
+            <p id="track-artist" class="muted-text">
+              Your music library
+            </p>
+
+          </div>
+
+          <!-- AUDIO / VIDEO ENGINE -->
+          <video
+            id="audio-player"
+            class="media-engine"
+            preload="metadata"
+            playsinline
+            aria-hidden="true"
+          ></video>
+
+          <!-- TRACK PROGRESS -->
+          <div class="progress-area">
+
+            <label
+              class="sr-only"
+              for="progress-range"
+            >
+              Track progress
+            </label>
+
+            <input
+              id="progress-range"
+              class="range-input"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              step="0.1"
+            >
+
+            <div class="time-row">
+
+              <span id="current-time">0:00</span>
+              <span id="duration">0:00</span>
+
+            </div>
+
+          </div>
+
+          <!-- PLAYBACK CONTROLS -->
+          <div
+            class="player-controls"
+            role="group"
+            aria-label="Playback controls"
+          >
+
+            <button
+              class="icon-button"
+              type="button"
+              data-action="previous"
+              aria-label="Previous track"
+            >
+              |◀
+            </button>
+
+            <button
+              class="play-button"
+              type="button"
+              data-action="toggle-play"
+              aria-label="Play music"
+            >
+              ▶
+            </button>
+
+            <button
+              class="icon-button"
+              type="button"
+              data-action="next"
+              aria-label="Next track"
+            >
+              ▶|
+            </button>
+
+          </div>
+
+          <!-- VOLUME -->
+          <div class="volume-row">
+
+            <label for="volume-range">
+              Volume
+            </label>
+
+            <input
+              id="volume-range"
+              class="range-input"
+              type="range"
+              min="0"
+              max="1"
+              step="0.01"
+              value="0.7"
+            >
+
+            <span id="volume-value">70%</span>
+
+          </div>
+
+          <p
+            id="player-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          >
+            Add an audio file to begin.
+          </p>
+
+        </article>
+
+        <!-- MUSIC LIBRARY -->
+        <article class="panel library-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <p class="eyebrow">YOUR LIBRARY</p>
+              <h3>Choose a track</h3>
+            </div>
+
+            <span class="library-count" aria-hidden="true">
+              01
+            </span>
+
+          </div>
+
+          <div
+            id="track-list"
+            class="track-list"
+            role="group"
+            aria-label="Music playlist"
+          >
+            <p class="empty-library">
+              Your playlist will appear here.
+            </p>
+          </div>
+
+          <button type="button" class="library-delete" data-action="clear-library">Clear uploaded music</button>
+          <!-- MUSIC UPLOAD -->
+          <div class="upload-note">
+
+            <strong>Add songs to your playlist</strong>
+
+            <p>
+              Select audio files or MP4 videos from your computer.
+              You can select more than one file.
+            </p>
+
+            <label
+              class="upload-button"
+              for="music-upload"
+            >
+              Choose music files
+            </label>
+
+            <input
+              id="music-upload"
+              class="file-input"
+              type="file"
+              accept="audio/*,video/mp4"
+              multiple
+              aria-describedby="upload-status"
+            >
+
+            <p
+              id="upload-status"
+              class="upload-status"
+              role="status"
+              aria-live="polite"
+            >
+              Files are stored locally in this browser, not encrypted by this app. Maximum 50 MB per file.
+            </p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- AI RECOMMENDATIONS -->
+    <section
+      id="recommendations"
+      class="content-section"
+      aria-labelledby="recommendations-title"
+    >
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">DISCOVER YOUR NEXT SOUND</p>
+          <h2 id="recommendations-title">
+            Mood-based music assistant
+          </h2>
+        </div>
+
+        <span class="section-tag">02 / DISCOVER</span>
+
+      </div>
+
+      <div class="recommendation-layout">
+
+        <!-- RECOMMENDATION FORM -->
+        <article class="panel recommendation-panel">
+
+          <p class="panel-intro">
+            Tell us what you need right now.
+            A rule-based engine matches track names to your preferences.
+            It does not analyze audio or provide medical advice.
+          </p>
+
+          <form id="recommendation-form">
+
+            <label for="mood-select">
+              How are you feeling?
+            </label>
+
+            <select id="mood-select" name="mood" required>
+
+              <option value="focused">Focused</option>
+              <option value="relaxed">Relaxed</option>
+              <option value="happy">Happy</option>
+              <option value="energetic">Energetic</option>
+              <option value="calm">Calm</option>
+
+            </select>
+
+            <label for="activity-select">
+              What are you doing?
+            </label>
+
+            <select id="activity-select" name="activity" required>
+
+              <option value="studying">Studying</option>
+              <option value="working">Working</option>
+              <option value="resting">Resting</option>
+              <option value="exercising">Exercising</option>
+              <option value="creating">Creating</option>
+
+            </select>
+
+            <button
+              class="primary-button"
+              type="submit"
+            >
+              Get recommendations
+              <span aria-hidden="true">✦</span>
+            </button>
+
+          </form>
+
+          <p
+            id="recommendation-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          >
+            Choose your mood and activity to get a recommendation.
+          </p>
+
+        </article>
+
+        <!-- ASSISTANT PANEL -->
+        <aside
+          class="panel assistant-panel"
+          aria-labelledby="assistant-title"
+        >
+
+          <div class="assistant-icon" aria-hidden="true">
+            ✦
+          </div>
+
+          <p class="eyebrow">SOUNDMIND INSIGHT</p>
+
+          <h3 id="assistant-title">
+            Music that follows your moment.
+          </h3>
+
+          <p class="muted-text">
+            Personalized suggestions will appear here
+            after you select your preferences.
+          </p>
+
+          <div
+            id="recommendation-results"
+            class="recommendation-results"
+            aria-live="polite"
+          ></div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <!-- SOUND CONTROL -->
+    <section
+      id="sound-control"
+      class="content-section"
+      aria-labelledby="sound-title"
+    >
+
+      <div class="section-heading">
+
+        <div>
+          <p class="eyebrow">MAKE IT YOURS</p>
+          <h2 id="sound-title">Sound control</h2>
+        </div>
+
+        <span class="section-tag">03 / SOUND</span>
+
+      </div>
+
+      <div class="sound-layout">
+
+        <!-- EQUALIZER -->
+        <article class="panel equalizer-panel">
+
+          <div class="panel-heading">
+
+            <div>
+              <p class="eyebrow">AUDIO SETTINGS</p>
+              <h3>Equalizer</h3>
+            </div>
+
+            <span class="section-tag">3 BANDS</span>
+
+          </div>
+
+          <div class="equalizer-controls">
+
+            <div class="eq-control">
+
+              <label for="bass-range">Bass</label>
+
+              <input
+                id="bass-range"
+                type="range"
+                min="-12"
+                max="12"
+                value="0"
+                step="1"
+                data-eq="bass"
+              >
+
+              <output
+                id="bass-value"
+                for="bass-range"
+              >
+                0 dB
+              </output>
+
+            </div>
+
+            <div class="eq-control">
+
+              <label for="mid-range">Mid</label>
+
+              <input
+                id="mid-range"
+                type="range"
+                min="-12"
+                max="12"
+                value="0"
+                step="1"
+                data-eq="mid"
+              >
+
+              <output
+                id="mid-value"
+                for="mid-range"
+              >
+                0 dB
+              </output>
+
+            </div>
+
+            <div class="eq-control">
+
+              <label for="treble-range">Treble</label>
+
+              <input
+                id="treble-range"
+                type="range"
+                min="-12"
+                max="12"
+                value="0"
+                step="1"
+                data-eq="treble"
+              >
+
+              <output
+                id="treble-value"
+                for="treble-range"
+              >
+                0 dB
+              </output>
+
+            </div>
+
+          </div>
+
+          <!-- AUDIO VISUALIZER -->
+          <div class="visualizer-container">
+
+            <h3>Audio Visualizer</h3>
+
+            <canvas
+              id="audio-visualizer"
+              role="img"
+              aria-label="Audio frequency visualizer showing music activity"
+            >
+              Audio frequency visualization.
+            </canvas>
+
+          </div>
+
+          <p
+            id="equalizer-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          >
+            Equalizer controls will activate when an audio track is loaded.
+          </p>
+
+        </article>
+
+        <!-- VOICE CONTROL -->
+        <article class="panel voice-panel">
+
+          <div class="voice-topline">
+
+            <p class="eyebrow">
+              HANDS-FREE EXPERIENCE
+            </p>
+
+            <span class="voice-badge">VOICE</span>
+
+          </div>
+
+          <div class="microphone-icon" aria-hidden="true">
+            🎙
+          </div>
+
+          <h3>Voice control</h3>
+
+          <p class="muted-text">
+            Use your voice to control playback.
+            Your browser may ask for microphone permission.
+          </p>
+
+          <button
+            id="voice-button"
+            class="secondary-button"
+            type="button"
+          >
+            Start voice control
+          </button>
+
+          <p
+            id="voice-status"
+            class="status-message"
+            role="status"
+            aria-live="polite"
+          >
+            Available commands: play, pause, next, previous,
+            volume up, volume down.
+          </p>
+
+          <p
+            id="voice-transcript"
+            class="voice-transcript"
+            aria-live="polite"
+          ></p>
+
+        </article>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <a class="brand" href="#main-content">
+      <span class="brand-mark" aria-hidden="true">♫</span>
+      <span>SoundMind <strong>AI</strong></span>
+    </a>
+
+    <p>
+      Music more personal. Control more simple.
+      Technology more accessible.
+    </p>
+
+    <span>
+      © 2026 SoundMind AI — COP2830
+    </span>
+
+  </footer>
+
+</body>
+</html>
