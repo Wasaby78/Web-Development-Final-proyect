@@ -1,0 +1,67 @@
+{
+  "happy": [
+    "happy",
+    "joy",
+    "dance",
+    "party",
+    "pop",
+    "fun"
+  ],
+  "relaxed": [
+    "relax",
+    "calm",
+    "peace",
+    "ambient",
+    "soft"
+  ],
+  "energetic": [
+    "energy",
+    "rock",
+    "workout",
+    "dance",
+    "power"
+  ],
+  "focused": [
+    "focus",
+    "study",
+    "instrumental",
+    "piano"
+  ],
+  "calm": [
+    "calm",
+    "ambient",
+    "soft",
+    "peace"
+  ],
+  "studying": [
+    "study",
+    "focus",
+    "instrumental",
+    "piano",
+    "classical"
+  ],
+  "working": [
+    "focus",
+    "instrumental",
+    "ambient"
+  ],
+  "resting": [
+    "rest",
+    "calm",
+    "sleep",
+    "soft"
+  ],
+  "exercising": [
+    "workout",
+    "energy",
+    "rock",
+    "fitness",
+    "training"
+  ],
+  "creating": [
+    "creative",
+    "instrumental",
+    "jazz",
+    "ambient"
+  ]
+}
